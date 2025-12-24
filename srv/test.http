@@ -1,0 +1,52 @@
+@server=http://localhost:4005/odata/v4/request
+
+### Metadata
+GET {{server}}
+
+
+### Requests - GET
+GET {{server}}
+
+
+
+### Requests - POST
+POST {{server}}/Requests
+Content-Type: application/json
+
+{
+  "title": "Load Test Request",
+  "payloadSize": 10
+}
+
+
+
+### Requests with Items
+GET {{server}}/Requests?$expand=Items
+
+
+
+### Requests with Items - POST
+POST {{server}}/Requests
+Content-Type: application/json
+
+{
+  "title": "Request with Items",
+  "payloadSize": 20,
+  "Items": [
+    {
+      "itemName": "Item A",
+      "quantity": 2,
+      "remarks": "First item"
+    },
+    {
+      "itemName": "Item B",
+      "quantity": 5,
+      "remarks": "Second item"
+    }
+  ]
+}
+
+
+
+
+

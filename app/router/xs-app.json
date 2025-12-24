@@ -1,0 +1,20 @@
+{
+  "welcomeFile": "cicddemo/webapp/index.html",
+  "authenticationMethod": "route",
+  "sessionTimeout": 100,
+  "pluginMetadataEndpoint": "/metadata",
+  "routes": [
+    {
+      "source": "^/cicddemo/webapp/(.*)",
+      "target": "$1",
+      "localDir": "cicddemo/webapp/",
+      "authenticationType": "xsuaa"
+    },
+    {
+      "source": "^/(.*)$",
+      "destination": "srv-api",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}
+
